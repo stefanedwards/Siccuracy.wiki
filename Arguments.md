@@ -1,13 +1,31 @@
+**Filenames:**
+* phasefn	 Filename of input file, every two rows are for same animal.
+* genofn	Filename of intended output.
+* rawfn	Output file from plink. Most likely plink.raw if PLINK command line argument --output is not used.
+* outfn	Filename of new file.
+* truefn	Filename to true matrix. NB! Max. 255 characters!
+* imputefn	Filename to imputed matrix.
+* fn	Filename of genotype matrix (0,1,2) with first column denoting ID.
+* file	Name of file to read from or connection.
+* fn	Filename to read from. May be text, gz, or bz2.
+* fn	Filename or connection of file to write to.
+* nlines	Integer. If positive, the maximum number of line to read.
+
+**Lines:**
+
+* nrow	Number of rows to maximally read from phasefn. If NULL, no limit is used.
+* nlines	Number of lines to process.
+* nAnimals	Integer, number of rows. If NULL (default), detected from truefn.
+* nlines	Lines in fn; if NULL (default), number is retrieved with get_nlines.
+
+
+
 `convert_phases`:
 
-phasefn	
-Filename of input file, every two rows are for same animal.
-genofn	
-Filename of intended output.
+
 ncol	
 Number of SNPs in file, if NULL (default), number is estimated from file.
-nrow	
-Number of rows to maximally read from phasefn. If NULL, no limit is used.
+
 int	
 Logical (default TRUE), read and write integers.
 naval	
@@ -17,29 +35,21 @@ Character describing <width>.<decimals>. Default '5.2'. Has no effect when int=T
 
 `convert_plinkA`:
 
-rawfn	
-Output file from plink. Most likely plink.raw if PLINK command line argument --output is not used.
-outfn	
-Filename of new file.
+
 newID	
 Integer scalar (default 0) for automatically assigning new IDs. See description for more.
 ncol	
 Number of SNP columns in rawfn. Is total number of columns minus 6.
-nlines	
-Number of lines to process.
+
 naval	
 Integer scalar to use for NA values.
 
 `imputation_accuracy`:
 
-truefn	
-Filename to true matrix. NB! Max. 255 characters!
-imputefn	
-Filename to imputed matrix.
+
 nSNPs	
 Integer, number of snps (i.e. number of columns minus 1). If NULL (default), detected from truefn.
-nAnimals	
-Integer, number of rows. If NULL (default), detected from truefn.
+
 NAval	
 Integer, value of missing genotype.
 standardized	
@@ -50,20 +60,17 @@ Use adaptive method (default) that stores truefn and compares rows by ID in firs
 
 `heterozygosity`:
 
-fn	
-Filename of genotype matrix (0,1,2) with first column denoting ID.
+
 population	
 Vector of same length as rows in fn; defaults to 1, coerced from factor to integer.
 ncols	
 Number of SNP columns in fn; if NULL (default), number is retrieved with get_ncols.
-nlines	
-Lines in fn; if NULL (default), number is retrieved with get_nlines.
+
 
 
 `auxfunc`:
 
-fn	
-Filename to read from. May be text, gz, or bz2.
+
 showWarning	
 Logical, whether to display a warning if reading file is erroneous.
 doError	
@@ -77,8 +84,7 @@ Parameters sent to read.table.
 
 x	
 The matrix to write.
-fn	
-Filename or connection of file to write to.
+
 row.names	
 If genotype matrix is "raw" and has first column with animals IDs, set this to False.
 na	
@@ -89,10 +95,8 @@ Passed on to write.table.
 
 `read.snps`:
 
-file	
-Name of file to read from or connection.
-nlines	
-Integer. If positive, the maximum number of line to read.
+
+
 ncols	
 Integer, default NULL. Number of columns in input file, including ID column. If NULL and file is string, automagically detected.
 na	
