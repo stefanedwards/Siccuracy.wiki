@@ -6,4 +6,4 @@ Welcome to the Siccuracy wiki!
 
 ## Pages
 
-* Arguments: For streamlining argument names and descriptions (see [#12](/stefanedwards/Siccuracy/issues/12)).
+* [[Arguments|Arguments]]: For streamlining argument names and descriptions (see [#12](/stefanedwards/Siccuracy/issues/12)).
