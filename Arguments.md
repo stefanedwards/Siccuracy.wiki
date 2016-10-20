@@ -19,39 +19,36 @@
 * nlines	Lines in fn; if NULL (default), number is retrieved with get_nlines.
 
 
+**Columns:**
 
-`convert_phases`:
+* ncol Number of SNPs in file, if NULL (default), number is estimated from file.
+* ncol	Number of SNP columns in rawfn. Is total number of columns minus 6.
+* nSNPs	 Integer, number of snps (i.e. number of columns minus 1). If NULL (default), detected from truefn.
+* ncols	Number of SNP columns in fn; if NULL (default), number is retrieved with get_ncols.
+* ncols	Integer, default NULL. Number of columns in input file, including ID column. If NULL and file is string, automagically detected.
 
 
-ncol	
-Number of SNPs in file, if NULL (default), number is estimated from file.
+**Format:**
 
-int	
-Logical (default TRUE), read and write integers.
-naval	
-Missing value, default 9.
-numeric.format	
-Character describing <width>.<decimals>. Default '5.2'. Has no effect when int=TRUE.
+* int	Logical (default TRUE), read and write integers.
+* numeric.format	Character describing <width>.<decimals>. Default '5.2'. Has no effect when int=TRUE.
+
+
+**Missing values:**
+
+* naval	 Missing value, default 9.
+* naval	Integer scalar to use for NA values.
+* NAval	Integer, value of missing genotype.
+* na	Character to write in-place of missing values, defaults '9'.
+* na	If not NA (default), entries with the value are replaced with NA.
 
 `convert_plinkA`:
 
-
 newID	
 Integer scalar (default 0) for automatically assigning new IDs. See description for more.
-ncol	
-Number of SNP columns in rawfn. Is total number of columns minus 6.
-
-naval	
-Integer scalar to use for NA values.
 
 `imputation_accuracy`:
 
-
-nSNPs	
-Integer, number of snps (i.e. number of columns minus 1). If NULL (default), detected from truefn.
-
-NAval	
-Integer, value of missing genotype.
 standardized	
 Logical, whether to center and scale genotypes by dataset in true-matrix. Currently by subtracting column mean and dividing by column standard deviation.
 adaptive	
@@ -60,16 +57,10 @@ Use adaptive method (default) that stores truefn and compares rows by ID in firs
 
 `heterozygosity`:
 
-
 population	
 Vector of same length as rows in fn; defaults to 1, coerced from factor to integer.
-ncols	
-Number of SNP columns in fn; if NULL (default), number is retrieved with get_ncols.
-
-
 
 `auxfunc`:
-
 
 showWarning	
 Logical, whether to display a warning if reading file is erroneous.
@@ -87,8 +78,6 @@ The matrix to write.
 
 row.names	
 If genotype matrix is "raw" and has first column with animals IDs, set this to False.
-na	
-Character to write in-place of missing values, defaults '9'.
 ...	
 Passed on to write.table.
 
@@ -97,10 +86,7 @@ Passed on to write.table.
 
 
 
-ncols	
-Integer, default NULL. Number of columns in input file, including ID column. If NULL and file is string, automagically detected.
-na	
-If not NA (default), entries with the value are replaced with NA.
+
 what	
 Type of internal storage for matrix. Use integer() or numeric(), but expect issues if ID column contains alphabetical components.
 extractIDs	
