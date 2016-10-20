@@ -1,4 +1,5 @@
-**Filenames:**
+**Filenames:**  `file` vs. `fn`: `file` for connections, `fn` for filenames.
+
 * phasefn	 Filename of input file, every two rows are for same animal.
 * genofn	Filename of intended output.
 * rawfn	Output file from plink. Most likely plink.raw if PLINK command line argument --output is not used.
@@ -9,17 +10,24 @@
 * file	Name of file to read from or connection.
 * fn	Filename to read from. May be text, gz, or bz2.
 * fn	Filename or connection of file to write to.
-* nlines	Integer. If positive, the maximum number of line to read.
 
-**Lines:**
+
+
+
+ 
+
+**Lines:**  `nlines`: Number of lines.
 
 * nrow	Number of rows to maximally read from phasefn. If NULL, no limit is used.
 * nlines	Number of lines to process.
 * nAnimals	Integer, number of rows. If NULL (default), detected from truefn.
 * nlines	Lines in fn; if NULL (default), number is retrieved with get_nlines.
+* nlines	Integer. If positive, the maximum number of line to read.
 
 
-**Columns:**
+
+
+**Columns:** `ncol`: Number of columns
 
 * ncol Number of SNPs in file, if NULL (default), number is estimated from file.
 * ncol	Number of SNP columns in rawfn. Is total number of columns minus 6.
@@ -28,13 +36,15 @@
 * ncols	Integer, default NULL. Number of columns in input file, including ID column. If NULL and file is string, automagically detected.
 
 
+
+
 **Format:**
 
 * int	Logical (default TRUE), read and write integers.
 * numeric.format	Character describing <width>.<decimals>. Default '5.2'. Has no effect when int=TRUE.
 
 
-**Missing values:**
+**Missing values:**  `na`: Missing values
 
 * naval	 Missing value, default 9.
 * naval	Integer scalar to use for NA values.
